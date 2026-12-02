@@ -94,8 +94,10 @@ module Com
       r
     end
 
-    def xx
-      request.user_agent.to_s.match(/xxxx.*? /)
+    def get_session
+      result = request.user_agent.to_s[/XcPrinter-User-ID\/([^ ]+)/, 1]
+      logger.debug "\e[35m  Variant: #{result}  \e[0m" if RailsCom.config.debug
+      result
     end
 
     def set_variant
