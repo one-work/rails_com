@@ -93,9 +93,9 @@ class ConfigurationsController < ApplicationController
         },
         {
           patterns: [
-            "/new$",
-            "/edit$",
-            "/modal"
+            '/new$',
+            '/edit$',
+            '/menus$'
           ],
           properties: {
             context: "modal",
