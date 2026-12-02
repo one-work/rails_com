@@ -96,7 +96,7 @@ module Com
 
     def get_session
       result = request.user_agent.to_s[/XcPrinter-User-ID\/([^ ]+)/, 1]
-      logger.debug "\e[35m  Variant: #{result}  \e[0m" if RailsCom.config.debug
+      logger.debug "\e[35m  DeviceUniId: #{result}  \e[0m" if RailsCom.config.debug
       result
     end
 
