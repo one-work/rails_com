@@ -99,6 +99,8 @@ class ConfigurationsController < ApplicationController
           ],
           properties: {
             context: "modal",
+            uri: 'hotwire://fragment/web/modal/sheet',
+            fallback_uri: 'hotwire://fragment/web/modal/sheet',
             pull_to_refresh_enabled: false
           }
         },
@@ -107,8 +109,8 @@ class ConfigurationsController < ApplicationController
             ".+\\.(?:bmp|gif|heic|jpg|jpeg|png|svg|webp)"
           ],
           properties: {
-            context: "modal",
-            uri: "hotwire://fragment/image_viewer"
+            context: 'modal',
+            uri: 'hotwire://fragment/image_viewer'
           }
         }
       ]
