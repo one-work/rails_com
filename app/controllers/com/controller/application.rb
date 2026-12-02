@@ -94,6 +94,10 @@ module Com
       r
     end
 
+    def xx
+      request.user_agent.to_s.match(/xxxx.*? /)
+    end
+
     def set_variant
       variant = []
       if request.headers['X'] == 'x'
