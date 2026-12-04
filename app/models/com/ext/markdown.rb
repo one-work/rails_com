@@ -69,9 +69,10 @@ module Com
     end
 
     def set_html
+      return if markdown.blank?
       self.deal_links_and_images
       self.deal_h1_and_blank
-      self.html = document.to_html if markdown.present?
+      self.html = document.to_html
     end
 
   end
