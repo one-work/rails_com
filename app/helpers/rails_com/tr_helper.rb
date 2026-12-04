@@ -30,7 +30,7 @@ module RailsCom::TrHelper
     tag.tr(data: data, **options, &block)
   end
 
-  def tr_actions(*items, icons:, param:)
+  def tr_actions(*items, icons: ['show', 'edit', 'destroy'], param: {})
     defaults = []
 
     icons.each do |icon|
