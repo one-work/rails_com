@@ -203,12 +203,12 @@ Rails.app.routes.draw do
   end
 end
 
-Rails.app.routes.append do
+Rails.app.routes.append(&ActiveSupport::Ractors.shareable_proc(self: nil) do
   options '/', controller: 'com/common', action: 'cors_preflight_check'
   options '*all', controller: 'com/common', action: 'cors_preflight_check'
   get 'up', controller: 'com/application', action: 'up'
-end
+end)
 
-Rails.app.routes.append do
+Rails.app.routes.append(&ActiveSupport::Ractors.shareable_proc(self: nil) do
   match '*path' => 'com/log#not_found', via: [:get, :post]
-end if RailsCom.config.intercept_not_found
+end) if RailsCom.config.intercept_not_found
