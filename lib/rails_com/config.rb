@@ -5,7 +5,7 @@ module RailsCom #:nodoc:
 
   config.disable_debug = true
   config.intercept_not_found = true
-  config.not_found_logger = ActiveSupport::Logger.new('log/not_found.log')
+  config.not_found_logger = ActiveSupport::TaggedLogging.ractor_logger('log/not_found.log')
   config.github_hmac_key = 'must_change_this'
   config.default_error_message = '服务端发生错误'
   config.acme_url = 'https://acme-v02.api.letsencrypt.org/directory'  # 用于 SSL 证书自动签发服务
