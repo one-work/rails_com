@@ -58,7 +58,7 @@ module RailsCom
     end
 
     initializer 'rails_com.default_initializer' do |app|
-      app.config.content_security_policy_nonce_generator = ActiveSupport::Ractors.shareable_proc(self: nil) { |request|
+      app.config.content_security_policy_nonce_generator = -> (request) {
         request.headers['X-Csp-Nonce'] || SecureRandom.base64(16)
       }
       app.config.action_dispatch.rescue_responses.merge!({
