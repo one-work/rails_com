@@ -38,8 +38,9 @@ module Pg
     end
 
     def destroy
-      BaseRecord.connected_to(**shard_params) do
-        @subscription = Subscription.find(params[:id])
+      @subscription = Subscription.find(params[:id])
+
+      BaseRecord.with_database(@subscription.database.datname) do
         Subscription.connection.exec_query "ALTER SUBSCRIPTION #{@subscription.subname} DISABLE"
         Subscription.connection.exec_query "ALTER SUBSCRIPTION #{@subscription.subname} SET (slot_name = NONE)"
         Subscription.connection.exec_query "DROP SUBSCRIPTION #{@subscription.subname}"
