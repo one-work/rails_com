@@ -15,8 +15,8 @@ module Pg
       end
     end
 
-    def with_database(database)
-      original_config = self.class.connection_db_config
+    def self.with_database(database)
+      original_config = self.connection_db_config
       temporary_config = original_config.configuration_hash.merge(database: database)
 
       ActiveRecord::Base.establish_connection(temporary_config)
