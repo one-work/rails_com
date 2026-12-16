@@ -40,10 +40,10 @@ module Pg
     def destroy
       @subscription = Subscription.find(params[:id])
 
-      BaseRecord.with_database(@subscription.database.datname) do
-        Subscription.connection.exec_query "ALTER SUBSCRIPTION #{@subscription.subname} DISABLE"
-        Subscription.connection.exec_query "ALTER SUBSCRIPTION #{@subscription.subname} SET (slot_name = NONE)"
-        Subscription.connection.exec_query "DROP SUBSCRIPTION #{@subscription.subname}"
+      BaseRecord.with_database(@subscription.database.datname) do |conn|
+        conn.exec_query "ALTER SUBSCRIPTION #{@subscription.subname} DISABLE"
+        conn.exec_query "ALTER SUBSCRIPTION #{@subscription.subname} SET (slot_name = NONE)"
+        conn.exec_query "DROP SUBSCRIPTION #{@subscription.subname}"
       end
     end
 
