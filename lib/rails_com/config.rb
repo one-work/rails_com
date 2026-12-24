@@ -40,7 +40,8 @@ module RailsCom #:nodoc:
     'Pg::StatSubscription',
     'Pg::Subscription',
     'Pg::SubscriptionRel',
-    'Pg::User'
+    'Pg::User',
+    'Pg::Database'
   ]
   config.override_prefixes = [
     'application'
