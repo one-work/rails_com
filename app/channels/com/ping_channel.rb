@@ -6,7 +6,7 @@ module Com
       transmit(
         {
           sessionId: "id#{object_id}",
-          url: 'https://one.work'
+          url: url
         }
       )
     end
@@ -15,6 +15,11 @@ module Com
     end
 
     def ping
+    end
+
+    private
+    def url
+      "https://3000-#{ENV['AGENT_RUNTIME_SANDBOX_ID']}.ap-guangzhou.tencentags.com"
     end
 
   end
