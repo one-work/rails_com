@@ -22,7 +22,6 @@ require 'rails_com/generators'
 require 'rails_com/imports'
 require 'rails_com/models'
 require 'rails_com/quiet_logs'
-require 'rails_com/rails'
 require 'rails_com/routes'
 require 'rails_com/type'  # 支持的 attribute type 扩展
 require 'rails_com/utils_class'
