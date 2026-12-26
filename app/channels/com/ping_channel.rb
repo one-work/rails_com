@@ -9,7 +9,7 @@ module Com
           url: url
         }
       )
-      logger.debug "\e[35m  ENV: #{ENV}  \e[0m"
+      logger.debug "\e[35m  ENV: #{ENV.to_h}  \e[0m"
     end
 
     def unsubscribed
