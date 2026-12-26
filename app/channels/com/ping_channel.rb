@@ -21,7 +21,7 @@ module Com
     private
     def url
       req = connection.request
-      "#{req.protocol}://#{req.host_with_port}"
+      "#{req.protocol}#{req.host_with_port}"
     end
 
   end
