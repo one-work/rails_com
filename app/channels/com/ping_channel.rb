@@ -9,7 +9,7 @@ module Com
           url: url
         }
       )
-      logger.debug "\e[35m  ENV: #{ENV.to_h}  \e[0m"
+      logger.debug "\e[35m  ENV: #{url}  \e[0m"
     end
 
     def unsubscribed
@@ -20,7 +20,8 @@ module Com
 
     private
     def url
-      "https://3000-#{ENV['AGENT_RUNTIME_SANDBOX_ID']}.ap-guangzhou.tencentags.com"
+      req = connection.request
+      "#{req.protocol}://#{req.host_with_port}"
     end
 
   end
