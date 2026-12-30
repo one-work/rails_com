@@ -35,7 +35,7 @@ module BmpUtil
   end
 
   # 完整流水线：缩放 → 灰度 → Otsu 二值化 → 打印机位图
-  def to_bitmap_bytes(input_path, width_px: 280, invert: true)
+  def to_bitmap_bytes(input_path, width_px: 384, invert: true)
     # 1. 先完整加载图片到内存，再高质量缩放到目标宽度并转为灰度。
     #    直接使用 streaming thumbnail 在某些 PNG 文件上会触发 libpng 的 "out of order read" 错误，
     #    因此改为先 new_from_file（完整加载），再按比例缩放（Lanczos3）。
