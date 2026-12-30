@@ -2,4 +2,7 @@
   <ul class="breadcrumb has-succeeds-separator ml-3"><%= render 'breadcrumb' %></ul>
   <%= render 'alert' %>
   <%= yield %>
+  <div data-controller="frame-floating" class="display-none">
+    <%= render 'floating_action' %>
+  </div>
 </turbo-frame>
