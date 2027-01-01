@@ -58,6 +58,10 @@ module BmpUtil
       warn "BmpUtil: autorotate failed or unsupported: #{e.message}"
     end
 
+    # 先统一为 8-bit sRGB 并将 alpha 合成到白底：16-bit PNG（rgb16）直接转 b_w 会输出
+    # 灰度+alpha 双通道且像素值域不一致，导致 write_to_memory 字节数翻倍、位打包按 w 索引错位
+    img = img.colourspace(:srgb)
+    img = img.flatten(background: 255) if img.has_alpha?
     img = img.colourspace(:b_w)
     # 强制为 8-bit 单通道，保证 write_to_memory 返回 0..255 的字节阵列
     begin
