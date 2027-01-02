@@ -35,7 +35,7 @@ module BmpUtil
   end
 
   # 完整流水线：缩放 → 灰度 → Otsu 二值化 → 打印机位图
-  def to_bitmap_bytes(input_path, width_px: 280, invert: true)
+  def to_bitmap_bytes(input_path, width_px: 384, invert: true)
     # 1. 先完整加载图片到内存，再高质量缩放到目标宽度并转为灰度。
     #    直接使用 streaming thumbnail 在某些 PNG 文件上会触发 libpng 的 "out of order read" 错误，
     #    因此改为先 new_from_file（完整加载），再按比例缩放（Lanczos3）。
@@ -58,6 +58,10 @@ module BmpUtil
       warn "BmpUtil: autorotate failed or unsupported: #{e.message}"
     end
 
+    # 先统一为 8-bit sRGB 并将 alpha 合成到白底：16-bit PNG（rgb16）直接转 b_w 会输出
+    # 灰度+alpha 双通道且像素值域不一致，导致 write_to_memory 字节数翻倍、位打包按 w 索引错位
+    img = img.colourspace(:srgb)
+    img = img.flatten(background: 255) if img.has_alpha?
     img = img.colourspace(:b_w)
     # 强制为 8-bit 单通道，保证 write_to_memory 返回 0..255 的字节阵列
     begin
