@@ -171,7 +171,7 @@ module RailsCom::ActiveRecord
         end
 
         # 这里不同步 default 这个选项，这样可以监测 changes
-        r.merge! attribute_options: r.slice(:limit, :precision, :scale, :null, :array, :range, :size, :comment, :type, :as, :stored).inject('') { |s, h| s << ", #{h[0]}: #{h[1].inspect}" }
+        r.merge! attribute_options: r.slice(:limit, :precision, :scale, :null, :array, :range, :size, :comment, :type, :as, :stored).map { |k, v| ", #{k}: #{v.inspect}" }.join
 
         cols.merge! name.to_sym => r
       end
@@ -191,7 +191,7 @@ module RailsCom::ActiveRecord
         r.merge! comment: column.comment if column.comment.present?
         r.merge! column.sql_type_metadata.instance_values.slice('limit', 'precision', 'scale').compact
         r.symbolize_keys!
-        r.merge! attribute_options: r.slice(:limit, :precision, :scale, :null, :array, :size, :default, :comment, :stored).inject('') { |s, h| s << ", #{h[0]}: #{h[1].inspect}" }
+        r.merge! attribute_options: r.slice(:limit, :precision, :scale, :null, :array, :size, :default, :comment, :stored).map { |k, v| ", #{k}: #{v.inspect}" }.join
 
         cols.merge! name.to_sym => r
       end
@@ -242,7 +242,7 @@ module RailsCom::ActiveRecord
         if [:ancestor, :descendant].include? ref.name
           r.merge! null: false
         end
-        r.merge! reference_options: r.slice(:polymorphic, :type, :null).inject('') { |s, h| s << ", #{h[0]}: #{h[1].inspect}" }
+        r.merge! reference_options: r.slice(:polymorphic, :type, :null).map { |k, v| ", #{k}: #{v.inspect}" }.join
         results[ref.foreign_key.to_sym] = r unless results.key?(ref.foreign_key.to_sym)
       end
 
@@ -252,7 +252,7 @@ module RailsCom::ActiveRecord
     def indexes_by_model
       indexes = indexes_to_define_after_schema_loads
       indexes.map! do |index|
-        index.merge! index_options: index.slice(:unique, :name).inject('') { |s, h| s << ", #{h[0]}: #{h[1].inspect}" }
+        index.merge! index_options: index.slice(:unique, :name).map { |k, v| ", #{k}: #{v.inspect}" }.join
       end
     end
 
